@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Instantly Killing Attraction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Mistake Sections */
+        .mistake {
+            padding: 95px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .mistake-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 300px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .mistake-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .mistake-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .mistake-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mistake-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .mistake-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .mistake h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 44px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .mistake p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .mistake strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .mistake em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Signs Box */
+        .signs-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .signs-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .signs-content {
+            padding: 20px 26px 26px;
+        }
+
+        .sign-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .sign-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sign-item .x {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .sign-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Fix Box */
+        .fix-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .fix-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .fix-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .mistake-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>ATTRACTION KILLERS</span>
+        </div>
+        <h1>STOP INSTANTLY<br>KILLING<br><span class="accent">ATTRACTION</span></h1>
+        <p class="hero-sub">She was interested—until you did one of these four things. These mistakes destroy attraction instantly. Stop making them and watch everything change.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>She gave you her number. She was smiling. The energy was good. Then you sent that text, said that thing, or did that one move—and suddenly she went cold. No response. No enthusiasm. No second date. You're confused because you thought you were doing everything right. You were being nice, attentive, thoughtful. All the things you've been told women want.</p>
+            <p>But those things killed the attraction. Most men sabotage themselves within the first few interactions without realizing it. They think they're building connection—but they're actually destroying chemistry. These four mistakes are the most common attraction killers. If you're making any of them, stop immediately. The difference between keeping her interested and losing her forever is often this simple.</p>
+        </section>
+
+        <section class="mistake">
+            <div class="mistake-bg">01</div>
+            <div class="mistake-content">
+                <div class="mistake-header">
+                    <div class="mistake-num"><span>01</span></div>
+                    <span class="mistake-tag">MISTAKE ONE</span>
+                </div>
+                <h2>TEXTING TOO MUCH, TOO SOON</h2>
+                <p>The fastest way to kill attraction is overwhelming her with constant texting. You meet her, get her number, and suddenly you're texting her good morning, asking about her day, trying to build connection through screens. <strong>This communicates you have nothing else going on—and that neediness destroys chemistry instantly.</strong></p>
+                <p>Attraction needs space. Mystery. Anticipation. When you text constantly, you remove all of that. <em>She learns you're always available, always eager, always waiting. That predictability kills the tension that makes her think about you when you're not around.</em></p>
+                <p>Text less. Way less. Use texting for logistics and light banter—not building deep connection. Save that for in-person.</p>
+                <div class="signs-box">
+                    <h3>YOU'RE DOING THIS IF...</h3>
+                    <div class="signs-content">
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You initiate 90% of text conversations</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You send "good morning" or "how was your day" texts regularly</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You're texting her before you've even been on a date</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You respond within minutes every single time</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You write paragraphs while she writes sentences</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fix-box">
+                    <h3>THE FIX</h3>
+                    <p>Cut your texting by 70%. Only text to set up dates or respond to her reaching out. Let her initiate sometimes. Be unpredictable with response times. Keep messages short. Make her work to get your attention through text—not the other way around.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mistake">
+            <div class="mistake-bg">02</div>
+            <div class="mistake-content">
+                <div class="mistake-header">
+                    <div class="mistake-num"><span>02</span></div>
+                    <span class="mistake-tag">MISTAKE TWO</span>
+                </div>
+                <h2>COMPLIMENTING HER APPEARANCE TOO EARLY</h2>
+                <p>You think complimenting her looks is flattering. It's not. When you tell a woman she's beautiful, hot, or gorgeous within the first few interactions, you prove you're just like every other guy. <strong>She's heard it a thousand times. It means nothing—and it positions you as someone impressed by the bare minimum.</strong></p>
+                <p>Early physical compliments signal low standards and desperation. You're validating her before she's earned it. <em>High-value men notice things most guys miss—her energy, her style choices, her personality. They compliment what she chose, not what she was born with.</em></p>
+                <p>Save physical compliments for much later—after you've already slept together. Until then, notice the things that actually matter.</p>
+                <div class="signs-box">
+                    <h3>YOU'RE DOING THIS IF...</h3>
+                    <div class="signs-content">
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>Your first message includes "you're beautiful" or similar</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You compliment her looks within the first date</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You lead conversations with how attractive you find her</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You comment on her Instagram photos with heart eyes or fire emojis</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You tell her she's "out of your league" or "too pretty"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fix-box">
+                    <h3>THE FIX</h3>
+                    <p>Stop complimenting physical appearance entirely for the first several interactions. Instead, notice her style, energy, sense of humor, or intelligence. If you must compliment, make it about something she chose—never about genetics. Better yet, tease her instead of validating her.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mistake">
+            <div class="mistake-bg">03</div>
+            <div class="mistake-content">
+                <div class="mistake-header">
+                    <div class="mistake-num"><span>03</span></div>
+                    <span class="mistake-tag">MISTAKE THREE</span>
+                </div>
+                <h2>BEING TOO AVAILABLE AND ACCOMMODATING</h2>
+                <p>She suggests Thursday but you're already busy? You cancel your plans to see her. She wants to change the date location? You immediately agree. She asks you to do something? You jump without hesitation. <strong>This excessive accommodation doesn't make you helpful—it makes you look like you have no life and no standards.</strong></p>
+                <p>Women are attracted to men with priorities, commitments, and a full schedule. When you're infinitely flexible, you signal you're waiting around for her. <em>High-value men have their own lives. Sometimes their schedule doesn't align with hers—and that's fine because they're worth waiting for.</em></p>
+                <p>Stop dropping everything for her. Have boundaries. Maintain your schedule. Make her fit into your life—not the other way around.</p>
+                <div class="signs-box">
+                    <h3>YOU'RE DOING THIS IF...</h3>
+                    <div class="signs-content">
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You cancel plans with friends to see her last minute</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You're available any day, any time she suggests</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You let her change plans repeatedly without pushback</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You drive an hour to meet her but she won't drive 15 minutes to you</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You agree with every preference or suggestion she has</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fix-box">
+                    <h3>THE FIX</h3>
+                    <p>Build a full schedule. Have commitments. When she suggests something that doesn't work, say "Thursday doesn't work. How's Saturday?" Don't explain why. Don't apologize. Just counter-offer. If she can't accommodate, she wasn't that interested anyway.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mistake">
+            <div class="mistake-bg">04</div>
+            <div class="mistake-content">
+                <div class="mistake-header">
+                    <div class="mistake-num"><span>04</span></div>
+                    <span class="mistake-tag">MISTAKE FOUR</span>
+                </div>
+                <h2>SEEKING VALIDATION AND REASSURANCE</h2>
+                <p>You ask if she's having a good time. You check if she likes you. You apologize for normal statements. You explain yourself constantly. You seek reassurance that you're doing okay. <strong>This desperate need for validation is the fastest way to kill attraction dead.</strong></p>
+                <p>Confident men don't ask for permission to exist. They don't need constant feedback. They move through interactions assuming they're the prize—not hoping she'll validate them. <em>Every time you seek reassurance, you signal insecurity. And insecurity is the opposite of attractive.</em></p>
+                <p>Stop asking if things are okay. Stop apologizing for having opinions. Trust that you're enough—or she'll sense you don't believe it and neither will she.</p>
+                <div class="signs-box">
+                    <h3>YOU'RE DOING THIS IF...</h3>
+                    <div class="signs-content">
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You ask "are you having a good time?" or "is this okay?" constantly</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You apologize for normal statements or disagreements</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You ask "do you like me?" or seek confirmation of her interest</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You over-explain your choices or opinions unprompted</p>
+                        </div>
+                        <div class="sign-item">
+                            <div class="x">✕</div>
+                            <p>You fish for compliments or reassurance that you're attractive/interesting</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fix-box">
+                    <h3>THE FIX</h3>
+                    <p>Stop seeking external validation entirely. Assume she's having a good time unless proven otherwise. State opinions without apologizing. Make decisions without asking permission. Act like you already know you're valuable—that confidence becomes reality.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Four attraction killers that destroy your chances instantly. Stop texting too much too soon—use text for logistics, not connection. Stop complimenting her appearance too early—notice what she chose, not what she was born with. Stop being too available and accommodating—maintain your schedule and standards. Stop seeking validation and reassurance—move with confidence, not insecurity. Most men lose women not because of what they lack, but because of these mistakes. Fix these and you'll keep the attraction you worked to create.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Master Attraction Without Killing It?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—learn every principle that builds and maintains irresistible attraction.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
